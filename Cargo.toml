@@ -1,0 +1,23 @@
+# tmux-deck: zero-dependency Rust workspace engine for tmux + Alacritty/Ghostty.
+# Builds --offline on any host with cargo; ~2-3 ms startup for hot-path tab/palette bindings.
+[package]
+name = "tmux-deck"
+version = "0.1.0"
+edition = "2021"
+license = "MIT"
+description = "Zero-dependency Rust workspace engine for tmux: live read-only monitor grids, solo pop-out/dock, safe idle-shell reuse, and cross-OS tab parity."
+repository = "https://github.com/Aristoddle/tmux-deck"
+keywords = ["tmux", "alacritty", "ghostty", "terminal", "workspace"]
+categories = ["command-line-utilities"]
+publish = false
+
+[[bin]]
+name = "tmux-deck"
+path = "src/main.rs"
+
+[profile.release]
+opt-level = "z"
+lto = true
+strip = true
+panic = "abort"
+codegen-units = 1

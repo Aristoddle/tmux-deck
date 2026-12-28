@@ -1,0 +1,35 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  test:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          components: rustfmt
+      - name: Install tmux (Linux)
+        if: runner.os == 'Linux'
+        run: sudo apt-get update && sudo apt-get install -y tmux
+      - name: Install tmux (macOS)
+        if: runner.os == 'macOS'
+        run: brew install tmux
+      - name: Check formatting
+        run: cargo fmt --all -- --check
+      - name: Run unit & private-tmux integration tests
+        run: cargo test --locked --offline
+      - name: Build release binary & self-test
+        run: |
+          cargo build --release --locked --offline
+          ./target/release/tmux-deck --self-test
+          ./target/release/tmux-deck --version
+          ls -lh ./target/release/tmux-deck
