@@ -1,5 +1,8 @@
 # tmux-deck
 
+[![CI](https://github.com/Aristoddle/tmux-deck/actions/workflows/ci.yml/badge.svg)](https://github.com/Aristoddle/tmux-deck/actions/workflows/ci.yml)
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+
 **Zero-dependency Rust workspace engine for tmux.** Turn every terminal tab into an independent tmux desktop: pop any pane out of a split or grid into a solo focus session while keeping a live read-only mirror tile in place, assemble live `2×2` / `3×2` / `4×4` monitor grids, reuse idle blank shells on new-tab open, and safely reap detached ghost shells.
 
 - **Single 379 KB binary**, zero external crates (`std` only, LTO + stripped)

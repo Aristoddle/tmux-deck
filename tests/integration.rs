@@ -112,8 +112,7 @@ fn adopt_or_create_reuses_idle_unnamed_fleet_shell_and_skips_labeled() {
         "fleet-6b311111-1111",
         "-c",
         "/tmp",
-        "/bin/zsh",
-        "-f",
+        "/bin/sh",
     ]);
     srv.tmux_out(&[
         "set-option",
@@ -152,8 +151,7 @@ fn adopt_or_create_reuses_idle_unnamed_fleet_shell_and_skips_labeled() {
         "fleet-6b322222-2222",
         "-c",
         "/tmp",
-        "/bin/zsh",
-        "-f",
+        "/bin/sh",
     ]);
     srv.tmux_out(&["set-option", "-q", "-t", &idle_sid, "@fleet_managed", "1"]);
     srv.tmux_out(&["set-option", "-q", "-t", &idle_sid, "@shell_idle", "1"]);
